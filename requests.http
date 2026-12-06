@@ -1,0 +1,25 @@
+### Register
+POST http://localhost:3001/auth/register
+Content-Type: application/json
+
+{ "email": "budi@example.com", "password": "rahasia123" }
+
+### Login
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{ "email": "budi@example.com", "password": "rahasia123" }
+
+### Tanpa token -> 401
+GET http://localhost:3001/tasks
+
+### Dengan token -> 200 (tempel accessToken)
+GET http://localhost:3001/tasks
+Authorization: Bearer <token>
+
+### Buat task
+POST http://localhost:3001/tasks
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "title": "Belajar testing", "priority": "high" }
